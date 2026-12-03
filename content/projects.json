@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "csv-analyst",
+    "title": "CSV Analyst",
+    "group": "funsies",
+    "tags": ["Python", "Streamlit"],
+    "summary": "A small browser app for exploring tabular data from a CSV file.",
+    "sections": [
+      {"title": "The idea", "text": "A notebook is useful for analysis, but opening one can be more work than necessary for a first look at a new dataset. CSV Analyst explores what a simpler first step can look like."},
+      {"title": "The implementation", "text": "The project uses Streamlit and Python to put CSV exploration behind an interactive interface. The browser acts as the workspace while Python handles the data."},
+      {"title": "What to test next", "text": "Useful follow-up checks include inconsistent column types, missing values and unusually large files."}
+    ]
+  },
+  {
+    "slug": "nutritrack",
+    "title": "NutriTrack",
+    "group": "funsies",
+    "tags": ["Android", "Kotlin", "Jetpack Compose"],
+    "summary": "An Android app for tracking food intake and working with nutrition data.",
+    "sections": [
+      {"title": "The idea", "text": "NutriTrack was an Android coursework project that brought food-intake records and nutrition data into one mobile experience."},
+      {"title": "The implementation", "text": "I built the interface with Jetpack Compose and used a Room database for patient and food intake records. The app supports CSV import and uses view models and StateFlow for screen state."},
+      {"title": "What I learned", "text": "Separating data access from screen logic made it easier to reason about what should happen when data is loaded, changed or reopened."}
+    ]
+  },
+  {
+    "slug": "melbourne-air-quality",
+    "title": "Modelling Melbourne’s Air Quality",
+    "group": "serious",
+    "tags": ["R", "Statistics", "Bayesian modelling"],
+    "summary": "An analysis of daily PM2.5 observations using flexible regression and Bayesian time-series methods.",
+    "sections": [
+      {"title": "The question", "text": "How can we model changes in daily particulate matter, and how much uncertainty should we attach to the resulting predictions?"},
+      {"title": "The analysis", "text": "I compared Gaussian and Gamma generalised additive models. I used fitted values and residual plots to assess how each model captured the positive, skewed measurements."},
+      {"title": "Uncertainty", "text": "A separate Bayesian analysis estimated an upper quantile of daily PM2.5 and explored a Gamma autoregressive model for the next day’s measurement."}
+    ]
+  },
+  {
+    "slug": "australian-obesity-dashboard",
+    "title": "Australian Obesity Dashboard",
+    "group": "serious",
+    "tags": ["Tableau", "Data visualisation"],
+    "summary": "A collection of charts that makes Australian obesity patterns easier to compare and interpret.",
+    "url": "https://github.com/JJ0806/FIT3179ass2",
+    "sections": [
+      {"title": "The question", "text": "How can a reader compare rates across groups and over time without having to decode a different visual language on every screen?"},
+      {"title": "The design", "text": "I built the dashboard in Tableau and used several complementary chart types, including heatmaps, slope charts and lollipop charts. Annotations direct attention to specific comparisons."},
+      {"title": "The implementation", "text": "I used fixed level-of-detail calculations where the denominator needed to stay consistent across views. The project combined visual design with checking what each chart actually measured."}
+    ]
+  },
+  {
+    "slug": "image-classification",
+    "title": "Image Classification Experiments",
+    "group": "serious",
+    "tags": ["PyTorch", "Computer vision", "Evaluation"],
+    "summary": "Experiments with convolutional networks, transfer learning and data augmentation.",
+    "sections": [
+      {"title": "The experiment", "text": "I trained image classifiers in PyTorch and explored how augmentations, regularisation and transfer learning affected evaluation."},
+      {"title": "Model choices", "text": "The work included a convolutional model with batch normalisation and dropout, and a ResNet50 model adapted to a 20-class prediction task."},
+      {"title": "What I learned", "text": "A data-loader correction changed the final test result substantially. This was a reminder to verify the evaluation inputs and their preprocessing before comparing model scores."}
+    ]
+  }
+]

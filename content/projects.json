@@ -5,10 +5,11 @@
     "group": "funsies",
     "tags": ["Python", "Streamlit", "Pandas", "Plotly"],
     "summary": "A Streamlit app for asking plain-language questions about data in a CSV file.",
+    "embed_url": "https://aianalyst-jj.streamlit.app/?embed=true",
+    "demo_url": "https://aianalyst-jj.streamlit.app/",
     "sections": [
       {"title": "The idea", "text": "Upload a CSV and ask a question about its contents in plain language, such as how a measure changes over time."},
-      {"title": "The implementation", "text": "A Streamlit interface connects the uploaded dataset to a two-stage analysis pipeline. The first stage generates a Pandas analysis, and the second interprets the result. Plotly supports interactive charts."},
-      {"title": "Demo availability", "text": "The current prototype runs locally. A hosted demo is not available here yet."}
+      {"title": "The implementation", "text": "A Streamlit interface connects the uploaded dataset to a two-stage analysis pipeline. The first stage generates a Pandas analysis, and the second interprets the result. Plotly supports interactive charts."}
     ]
   },
   {
@@ -30,7 +31,7 @@
     "tags": ["Vega-Lite", "JavaScript", "Data visualisation"],
     "summary": "An interactive dashboard on bird ownership, expenditure and care in Australia.",
     "url": "https://github.com/JJ0806/FIT3179ass2",
-    "embed_url": "https://jj0806.github.io/FIT3179ass2/",
+    "embed_path": "demos/feathered-companions/index.html",
     "sections": [
       {"title": "The question", "text": "What can surveys and geographic data tell us about who keeps pet birds in Australia, where they live and how they care for them?"},
       {"title": "The design", "text": "The dashboard uses Vega-Lite charts and maps to explore household ownership, spending and bird-keeping arrangements. A Victorian case study examines feeding, housing and use of care services."}
@@ -54,6 +55,8 @@
     "group": "serious",
     "tags": ["Tableau", "Data visualisation"],
     "summary": "A collection of charts that makes Australian obesity patterns easier to compare and interpret.",
+    "embed_url": "https://public.tableau.com/views/FIT3179_Ass1_33557799/Dashboard1?:embed=yes&:showVizHome=no",
+    "demo_url": "https://public.tableau.com/app/profile/jimin.jeon6811/viz/FIT3179_Ass1_33557799/Dashboard1",
     "sections": [
       {"title": "The question", "text": "How can a reader compare rates across groups and over time without having to decode a different visual language on every screen?"},
       {"title": "The design", "text": "I built the dashboard in Tableau and used several complementary chart types, including heatmaps, slope charts and lollipop charts. Annotations direct attention to specific comparisons."},

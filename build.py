@@ -4,7 +4,7 @@ import json
 import re
 import shutil
 from html import escape
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from string import Template
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
@@ -138,15 +138,26 @@ def post_card(post, author):
 
 
 def project_preview(project):
-    embed_url = project.get("embed_url")
-    if not embed_url:
+    embed_path = project.get("embed_path")
+    external_url = project.get("embed_url")
+    if embed_path and external_url:
+        raise ValueError(f'Choose one preview source for {project["slug"]}.')
+    if embed_path:
+        path = PurePosixPath(embed_path)
+        if path.is_absolute() or ".." in path.parts or not (ROOT / "static" / path).is_file():
+            raise ValueError(f"Missing or invalid local preview: {embed_path}")
+        embed_url = escape(path.as_posix())
+    elif external_url:
+        embed_url = safe_url(external_url)
+    else:
         return ""
 
+    demo_url = project.get("demo_url")
     return render(
         "project-preview",
         heading=escape(project["title"]),
-        embed_url=safe_url(embed_url),
-        demo_url=safe_url(project.get("demo_url") or embed_url),
+        embed_url=embed_url,
+        demo_url=safe_url(demo_url) if demo_url else embed_url,
     )
 
 

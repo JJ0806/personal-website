@@ -1,14 +1,14 @@
 [
   {
     "slug": "csv-analyst",
-    "title": "CSV Analyst",
+    "title": "AI Data Analyst",
     "group": "funsies",
-    "tags": ["Python", "Streamlit"],
-    "summary": "A small browser app for exploring tabular data from a CSV file.",
+    "tags": ["Python", "Streamlit", "Pandas", "Plotly"],
+    "summary": "A Streamlit app for asking plain-language questions about data in a CSV file.",
     "sections": [
-      {"title": "The idea", "text": "A notebook is useful for analysis, but opening one can be more work than necessary for a first look at a new dataset. CSV Analyst explores what a simpler first step can look like."},
-      {"title": "The implementation", "text": "The project uses Streamlit and Python to put CSV exploration behind an interactive interface. The browser acts as the workspace while Python handles the data."},
-      {"title": "What to test next", "text": "Useful follow-up checks include inconsistent column types, missing values and unusually large files."}
+      {"title": "The idea", "text": "Upload a CSV and ask a question about its contents in plain language, such as how a measure changes over time."},
+      {"title": "The implementation", "text": "A Streamlit interface connects the uploaded dataset to a two-stage analysis pipeline. The first stage generates a Pandas analysis, and the second interprets the result. Plotly supports interactive charts."},
+      {"title": "Demo availability", "text": "The current prototype runs locally. A hosted demo is not available here yet."}
     ]
   },
   {
@@ -21,6 +21,19 @@
       {"title": "The idea", "text": "NutriTrack was an Android coursework project that brought food-intake records and nutrition data into one mobile experience."},
       {"title": "The implementation", "text": "I built the interface with Jetpack Compose and used a Room database for patient and food intake records. The app supports CSV import and uses view models and StateFlow for screen state."},
       {"title": "What I learned", "text": "Separating data access from screen logic made it easier to reason about what should happen when data is loaded, changed or reopened."}
+    ]
+  },
+  {
+    "slug": "feathered-companions",
+    "title": "Feathered Companions",
+    "group": "serious",
+    "tags": ["Vega-Lite", "JavaScript", "Data visualisation"],
+    "summary": "An interactive dashboard on bird ownership, expenditure and care in Australia.",
+    "url": "https://github.com/JJ0806/FIT3179ass2",
+    "embed_url": "https://jj0806.github.io/FIT3179ass2/",
+    "sections": [
+      {"title": "The question", "text": "What can surveys and geographic data tell us about who keeps pet birds in Australia, where they live and how they care for them?"},
+      {"title": "The design", "text": "The dashboard uses Vega-Lite charts and maps to explore household ownership, spending and bird-keeping arrangements. A Victorian case study examines feeding, housing and use of care services."}
     ]
   },
   {
@@ -41,7 +54,6 @@
     "group": "serious",
     "tags": ["Tableau", "Data visualisation"],
     "summary": "A collection of charts that makes Australian obesity patterns easier to compare and interpret.",
-    "url": "https://github.com/JJ0806/FIT3179ass2",
     "sections": [
       {"title": "The question", "text": "How can a reader compare rates across groups and over time without having to decode a different visual language on every screen?"},
       {"title": "The design", "text": "I built the dashboard in Tableau and used several complementary chart types, including heatmaps, slope charts and lollipop charts. Annotations direct attention to specific comparisons."},

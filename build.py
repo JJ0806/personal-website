@@ -15,12 +15,9 @@ GROUPS = {
     "funsies": ("Funsies", "Some fun projects", "projects.html"),
     "serious": ("Bit serious", "Projects in data science, visualisation and machine learning", "serious.html"),
 }
-SOCIAL_LABELS = {
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "facebook": "Facebook",
-    "youtube": "YouTube",
-    "instagram": "Instagram",
+SOCIAL_PROFILES = {
+    "github": ("GitHub", "github.png", 25, 28),
+    "linkedin": ("LinkedIn", "linkedin.svg", 24, 24),
 }
 
 
@@ -82,20 +79,13 @@ def dropdown(group, projects, current_page):
     )
 
 
-def social_links(site, home):
-    platforms = ("github", "linkedin") if home else ("facebook", "linkedin", "youtube", "instagram")
+def social_links(site):
     icons = []
-    for platform in platforms:
-        label = SOCIAL_LABELS[platform]
-        extension, size = ("png", 'width="25" height="28"') if platform == "github" else (
-            "svg", 'width="24" height="24"'
-        )
-        icon = f'<img src="assets/{platform}.{extension}" {size} alt="">'
+    for platform, (label, filename, width, height) in SOCIAL_PROFILES.items():
         url = site["social"].get(platform)
         if url:
+            icon = f'<img src="assets/{filename}" width="{width}" height="{height}" alt="">'
             icons.append(f'<a class="social-icon" href="{safe_url(url)}" aria-label="{label}">{icon}</a>')
-        else:
-            icons.append(f'<span class="social-icon" aria-hidden="true">{icon}</span>')
     return "".join(icons)
 
 
@@ -113,7 +103,7 @@ def build_page(site, projects, *, filename, title, description, main, body_class
     footer = render(
         "footer",
         site_name=site_name,
-        social=social_links(site, home),
+        social=social_links(site),
         featured_links="".join(
             f'<a href="{project_url(project)}">{escape(project["title"])}</a>'
             for project in projects[:3]
@@ -144,6 +134,19 @@ def post_card(post, author):
         f'<article class="card"><a class="post-card-link" href="{post_url(post)}">'
         f'{photo("post-card")}<h3>{escape(post["title"])}</h3></a>'
         f'<p>{escape(author)}</p></article>'
+    )
+
+
+def project_preview(project):
+    embed_url = project.get("embed_url")
+    if not embed_url:
+        return ""
+
+    return render(
+        "project-preview",
+        heading=escape(project["title"]),
+        embed_url=safe_url(embed_url),
+        demo_url=safe_url(project.get("demo_url") or embed_url),
     )
 
 
@@ -197,14 +200,15 @@ def write_pages(destination, site, projects, posts):
             group_url=group_url,
             summary=escape(project["summary"]),
             source_link=f'<a class="text-link" href="{safe_url(url)}">View source</a>' if url else "",
+            preview=project_preview(project),
             sections=sections,
             related="".join(project_card(other) for other in related),
         ))
 
     contact = [
-        f'<a class="text-link" href="{safe_url(url)}">{SOCIAL_LABELS[platform]}</a>'
-        for platform, url in site["social"].items()
-        if url
+        f'<a class="text-link" href="{safe_url(site["social"][platform])}">{label}</a>'
+        for platform, (label, _, _, _) in SOCIAL_PROFILES.items()
+        if site["social"].get(platform)
     ]
     write("about.html", "About", site["about_intro"], render(
         "about",

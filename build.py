@@ -58,8 +58,17 @@ def paragraphs(lines):
     return "".join(f"<p>{escape(line)}</p>" for line in lines)
 
 
-def photo(variant):
-    return f'<div class="photo photo--{variant}" aria-hidden="true"></div>'
+def photo(variant, image=None):
+    if not image:
+        return f'<div class="photo photo--{variant}" aria-hidden="true"></div>'
+
+    src = escape(image["src"])
+    alt = "" if variant == "project-banner" else escape(image["alt"])
+    loading = ' loading="lazy"' if variant in ("project-list", "project-card") else ""
+    return (
+        f'<div class="photo photo--{variant}">'
+        f'<img src="{src}" alt="{alt}"{loading} decoding="async"></div>'
+    )
 
 
 def dropdown(group, projects, current_page):
@@ -123,7 +132,7 @@ def build_page(site, projects, *, filename, title, description, main, body_class
 def project_card(project):
     title = escape(project["title"])
     return (
-        f'<article class="card">{photo("project-card")}'
+        f'<article class="card">{photo("project-card", project.get("image"))}'
         f'<h3>{title}</h3><p>{escape(project["summary"])}</p>'
         f'<a href="{project_url(project)}" aria-label="View {title}">View</a></article>'
     )
@@ -174,22 +183,22 @@ def write_pages(destination, site, projects, posts):
     ), "home-page")
 
     for key, (name, summary, filename) in GROUPS.items():
+        group_projects = [project for project in projects if project["group"] == key]
         rows = [
             render(
                 "project-row",
                 heading=escape(project["title"]),
                 summary=escape(project["summary"]),
                 href=project_url(project),
-                media=photo("project-list"),
+                media=photo("project-list", project.get("image")),
             )
-            for project in projects
-            if project["group"] == key
+            for project in group_projects
         ]
         write(filename, name, summary, render(
             "projects",
             heading=name,
             summary=escape(summary),
-            hero_media=photo("project-banner"),
+            hero_media=photo("project-banner", group_projects[0].get("image")),
             rows="".join(rows),
         ), "projects-page")
 
@@ -204,7 +213,7 @@ def write_pages(destination, site, projects, posts):
         )
         write(project_url(project), project["title"], project["summary"], render(
             "project",
-            hero_media=photo("project-detail"),
+            hero_media=photo("project-detail", project.get("image")),
             heading=escape(project["title"]),
             tags=escape(", ".join(project["tags"])),
             group=name,
@@ -230,6 +239,9 @@ def write_pages(destination, site, projects, posts):
         portrait=photo("portrait"),
     ))
 
+    if not posts:
+        write("blog.html", "Blog", "No posts yet.", render("blog-empty"))
+
     for index, post in enumerate(posts):
         related = [other for other in posts if other["slug"] != post["slug"]][:3]
         main = render(
@@ -251,8 +263,8 @@ def build():
     site, projects, posts = (read_json(name) for name in ("site", "projects", "posts"))
     validate_entries(projects, "project")
     validate_entries(posts, "post")
-    if not posts or {project["group"] for project in projects} != GROUPS.keys():
-        raise ValueError("Add at least one post and at least one project per project group.")
+    if {project["group"] for project in projects} != GROUPS.keys():
+        raise ValueError("Add at least one project per project group.")
     if OUTPUT.is_symlink():
         raise ValueError("The dist directory must not be a symbolic link.")
 

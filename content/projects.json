@@ -1,6 +1,7 @@
 [
   {
     "slug": "csv-analyst",
+    "image": {"src": "assets/projects/csv-analyst.webp", "alt": "Laptop displaying charts and tables on a desk"},
     "title": "AI Data Analyst",
     "group": "funsies",
     "tags": ["Python", "Streamlit", "Pandas", "Plotly"],
@@ -14,6 +15,7 @@
   },
   {
     "slug": "nutritrack",
+    "image": {"src": "assets/projects/nutritrack.webp", "alt": "A bowl of rice with vegetables"},
     "title": "NutriTrack",
     "group": "funsies",
     "tags": ["Android", "Kotlin", "Jetpack Compose"],
@@ -26,6 +28,7 @@
   },
   {
     "slug": "feathered-companions",
+    "image": {"src": "assets/projects/feathered-companions.webp", "alt": "A cockatiel perched on a tree branch"},
     "title": "Feathered Companions",
     "group": "serious",
     "tags": ["Vega-Lite", "JavaScript", "Data visualisation"],
@@ -39,6 +42,7 @@
   },
   {
     "slug": "melbourne-air-quality",
+    "image": {"src": "assets/projects/melbourne-air-quality.webp", "alt": "Melbourne’s skyline at sunrise with hot-air balloons"},
     "title": "Modelling Melbourne’s Air Quality",
     "group": "serious",
     "tags": ["R", "Statistics", "Bayesian modelling"],
@@ -51,6 +55,7 @@
   },
   {
     "slug": "australian-obesity-dashboard",
+    "image": {"src": "assets/projects/australian-obesity-dashboard.webp", "alt": "Two bell peppers wrapped in a measuring tape"},
     "title": "Australian Obesity Dashboard",
     "group": "serious",
     "tags": ["Tableau", "Data visualisation"],
@@ -65,6 +70,7 @@
   },
   {
     "slug": "image-classification",
+    "image": {"src": "assets/projects/image-classification.webp", "alt": "Close-up of a camera lens"},
     "title": "Image Classification Experiments",
     "group": "serious",
     "tags": ["PyTorch", "Computer vision", "Evaluation"],

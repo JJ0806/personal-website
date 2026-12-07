@@ -294,7 +294,7 @@ a.social-icon:hover { background: #f0f0f0; }
 .photo--project-banner:has(img)::after {
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 35%);
+  background: rgb(0 0 0 / 56%);
   content: "";
 }
 
@@ -398,6 +398,8 @@ a.social-icon:hover { background: #f0f0f0; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
 
 .blog-main { padding-top: clamp(32px, 5.56vw, 80px); }
+.blog-empty { min-height: 45vh; padding-bottom: 64px; }
+.blog-empty .lead { margin-top: 24px; }
 .blog-article { display: grid; gap: clamp(36px, 5.56vw, 80px); }
 .blog-heading { max-width: 733px; }
 .blog-heading .lead { margin-top: 24px; color: var(--muted); }

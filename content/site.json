@@ -1,11 +1,7 @@
 {
   "name": "Jeon Jimin . com",
   "author": "Jimin Jeon",
-  "intro": [
-    "I’m Jimin, I have studied Computer Science and Data Science atMonash University.",
-    "This is where I share projects, experiments and what I’m learning along the way.",
-    "The website is bit barren as I’m still working on it, but I hope you enjoy what’s here so far!"
-],
+  "intro": "I’m Jimin. I studied Computer Science and Data Science at Monash University. This is where I share my projects, experiments and what I’m learning along the way. I’m still building out the site, and I hope you enjoy what’s here so far!",
   "about_intro": "Data science, automation and technology that helps people.",
   "about_paragraphs": [
     "I’m interested in applied AI, model evaluation and making technical ideas easier to understand.",

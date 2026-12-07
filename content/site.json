@@ -1,15 +1,20 @@
 {
   "name": "Jeon Jimin . com",
   "author": "Jimin Jeon",
-  "intro": "I’m Jimin, a computer science student at Monash University. This is where I share projects, experiments and what I’m learning along the way.",
+  "intro": [
+    "I’m Jimin, I have studied Computer Science and Data Science atMonash University.",
+    "This is where I share projects, experiments and what I’m learning along the way.",
+    "The website is bit barren as I’m still working on it, but I hope you enjoy what’s here so far!"
+],
   "about_intro": "Data science, automation and technology that helps people.",
   "about_paragraphs": [
-    "I study Computer Science at Monash University, specialising in Data Science. I’m interested in applied AI, model evaluation and making technical ideas easier to understand.",
+    "I’m interested in applied AI, model evaluation and making technical ideas easier to understand.",
     "At MedHealth, I worked on the IT service desk and built a workflow to automate asset updates. As Chair of the IEEE Monash Student Branch, I helped organise an inter-university robotics challenge and events where students could learn and meet one another."
   ],
-  "contact_intro": "Explore my public projects on GitHub or connect with me on LinkedIn.",
+  "contact_intro": "Explore my public projects or connect with me!",
   "social": {
     "github": "https://github.com/JJ0806",
-    "linkedin": "https://au.linkedin.com/in/jimin-jeon-920730327"
+    "linkedin": "https://au.linkedin.com/in/jimin-jeon-920730327",
+    "email": "mailto: jiminjeo0@gmail.com"
   }
 }

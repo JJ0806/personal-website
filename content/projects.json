@@ -4,7 +4,7 @@
     "image": {"src": "assets/projects/csv-analyst.webp", "alt": "Laptop displaying charts and tables on a desk"},
     "title": "AI Data Analyst",
     "group": "funsies",
-    "tags": ["Python", "Streamlit", "Pandas", "Plotly"],
+    "tags": ["Python", "Streamlit", "Pandas", "Plotly", "Data visualisation"],
     "summary": "A Streamlit app for asking plain-language questions about data in a CSV file.",
     "embed_url": "https://aianalyst-jj.streamlit.app/?embed=true",
     "demo_url": "https://aianalyst-jj.streamlit.app/",

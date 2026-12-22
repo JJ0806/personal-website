@@ -168,6 +168,7 @@ def project_preview(project):
         embed_url=embed_url,
         open_label="Open full demo" if project.get("preview_label") else "Open full project",
         demo_url=safe_url(demo_url) if demo_url else embed_url,
+        permissions=' allow="camera"' if embed_path and project.get("camera") is True else "",
     )
 
 

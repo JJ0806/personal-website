@@ -63,18 +63,37 @@
   },
   {
     "slug": "musical-instrument",
-    "title": "Musical Instrument Project",
+    "title": "Airchestra — Virtual Recorder",
     "group": "funsies",
     "tags": [
-      "Coming soon"
+      "Computer vision",
+      "MediaPipe",
+      "Web Audio",
+      "JavaScript"
     ],
-    "summary": "A musical recorder project currently in development. More details coming soon.",
+    "summary": "A camera-controlled virtual recorder. Convert hand gestures into musical notes with real-time tracking and synthesised audio.",
     "sections": [
       {
-        "title": "Coming soon",
-        "text": "This project is currently in development. A project overview and demonstration will be added here in the future."
+        "title": "The idea",
+        "text": "Airchestra maps bent fingers to the covered holes of a soprano recorder. Try three notes with your left hand or switch to eight natural notes with both hands. No physical instrument is required."
+      },
+      {
+        "title": "The implementation",
+        "text": "MediaPipe extracts 21 landmarks per hand. A rule-based classifier combines joint angles with palm-normalised distances, then an instrument-specific fingering table maps valid patterns to MIDI notes. Web Audio synthesises a sustained recorder-like tone."
+      },
+      {
+        "title": "Engineering decisions",
+        "text": "Finger scores are smoothed with an exponential moving average and separate open/closed thresholds. A 65 ms candidate-note debounce suppresses brief transitions; a 120 ms tracking-loss timeout stops stuck notes. Optional calibration adapts thresholds to the player."
+      },
+      {
+        "title": "Deployment and limitations",
+        "text": "I adapted the original Python desktop architecture into JavaScript and WebAssembly so the demo runs inside this static portfolio. Camera inference stays on the device. Camera hardware, lighting and finger occlusion affect recognition; the manual controls work without camera permission. Breath is automatic or simulated with a button rather than inferred from microphone input. Recognition accuracy and end-to-end audio latency require real-device evaluation."
       }
-    ]
+    ],
+    "embed_path": "demos/airchestra/index.html",
+    "preview_label": "Play Airchestra",
+    "url": "https://github.com/JJ0806/personal-website/tree/main/static/demos/airchestra",
+    "camera": true
   },
   {
     "slug": "feathered-companions",

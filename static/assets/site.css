@@ -468,3 +468,34 @@ a.social-icon:hover { background: #f0f0f0; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* The original heading remains available to screen readers and reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (min-width: 16em) {
+  .greeting-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .greeting-art { display: inline !important; }
+  .greeting-art span { white-space: nowrap; }
+  .greeting-art svg {
+    vertical-align: top;
+    overflow: visible;
+    fill: currentColor;
+  }
+  .greeting-art path {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: greeting-wave 740ms cubic-bezier(.33, 0, .22, 1) calc(100ms + var(--i) * 44ms) forwards;
+  }
+  .greeting-art span svg:last-child { --lift: -18px; }
+}
+
+@keyframes greeting-wave {
+  0%, 100% { transform: none; }
+  32% { transform: translateY(var(--lift, -12px)) rotate(-4deg); }
+  58% { transform: translateY(2px) rotate(2deg); }
+  78% { transform: translateY(-3px) rotate(-1deg); }
+}

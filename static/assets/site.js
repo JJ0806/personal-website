@@ -40,3 +40,14 @@ if (randomLink) {
     randomLink.href = projects[index];
   });
 }
+
+const greeting = document.querySelector(".greeting-art");
+if (greeting) {
+  function replayWave() {
+    const letters = greeting.getAnimations({ subtree: true });
+    if (letters.some(animation => animation.playState === "running")) return;
+    for (const animation of letters) animation.play();
+  }
+  greeting.addEventListener("pointerenter", replayWave);
+  greeting.addEventListener("click", replayWave);
+}

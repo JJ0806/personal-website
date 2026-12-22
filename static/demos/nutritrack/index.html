@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriTrack · Interactive web demo</title>
+<link rel="stylesheet" href="demo.css">
+<main>
+  <header>
+    <p class="eyebrow">ANDROID APP · WEB DEMO</p>
+    <h1>NutriTrack</h1>
+    <p>Meet Alex. Explore a sample food quality score, change eating habits or try NutriCoach.</p>
+    <p class="note">Fictional profile · Changes reset on refresh</p>
+  </header>
+  <article aria-label="NutriTrack sample app">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 21v-6C5 15 2 12 2 6c6 0 10 3 10 8C12 6 15 3 22 3c0 7-3 10-9 11v7z"/></svg>
+      NutriTrack <span>Sample data</span>
+    </div>
+    <div class="screens">
+      <section id="home">
+        <h2>Hello, Alex!</h2>
+        <p id="profile"></p>
+        <div class="card">
+          <div class="ring"><strong>76<small>/100</small></strong></div>
+          <h3>Food quality score</h3>
+          <button data-page="insights">See all scores →</button>
+        </div>
+        <button class="outline" data-page="edit">Edit questionnaire</button>
+        <p role="status" id="status"></p>
+      </section>
+      <section id="insights" hidden>
+        <h2>Insights</h2>
+        <p>Sample food quality score · 76/100</p>
+        <div id="scores"></div>
+      </section>
+      <section id="coach" hidden>
+        <h2>NutriCoach</h2>
+        <p>Explore sample fruit nutrition per 100 g.</p>
+        <label for="fruit">Choose a fruit</label>
+        <select id="fruit"><option>Apple</option><option>Banana</option><option>Orange</option></select>
+        <div class="card" aria-live="polite">
+          <strong id="calories"></strong>
+          <dl id="nutrients"></dl>
+        </div>
+        <p>Illustrative values only. The Android app uses Fruityvice and Gemini.</p>
+      </section>
+      <section id="edit" hidden>
+        <h2>Questionnaire</h2>
+        <form>
+          <fieldset><legend>Which foods do you eat?</legend></fieldset>
+          <label>Eating persona
+            <select name="persona">
+              <option>Health Devotee</option><option>Mindful Eater</option><option>Wellness Striver</option>
+              <option selected>Balance Seeker</option><option>Health Procrastinator</option><option>Food Carefree</option>
+            </select>
+          </label>
+          <label>Biggest meal <input type="time" name="meal" value="18:30" required></label>
+          <label>Bedtime <input type="time" name="sleep" value="22:30" required></label>
+          <label>Wake up <input type="time" name="wake" value="07:00" required></label>
+          <button>Save changes</button>
+        </form>
+      </section>
+    </div>
+    <nav aria-label="Demo screens">
+      <button data-page="home" aria-current="page">Home</button>
+      <button data-page="insights">Insights</button>
+      <button data-page="coach">NutriCoach</button>
+    </nav>
+  </article>
+</main>
+<script src="demo.js"></script>
+</html>

@@ -166,6 +166,7 @@ def project_preview(project):
         "project-preview",
         heading=escape(project["title"]),
         embed_url=embed_url,
+        open_label="Open full demo" if project.get("preview_label") else "Open full project",
         demo_url=safe_url(demo_url) if demo_url else embed_url,
     )
 
@@ -219,7 +220,11 @@ def write_pages(destination, site, projects, posts):
             group=name,
             group_url=group_url,
             summary=escape(project["summary"]),
-            source_link=f'<a class="text-link" href="{safe_url(url)}">View source</a>' if url else "",
+            source_link=(
+                (f'<a class="text-link" href="#preview-heading">{escape(project["preview_label"])}</a> '
+                 if project.get("preview_label") else "")
+                + (f'<a class="text-link" href="{safe_url(url)}">View source</a>' if url else "")
+            ),
             preview=project_preview(project),
             sections=sections,
             related="".join(project_card(other) for other in related),

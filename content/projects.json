@@ -18,12 +18,14 @@
     "image": {"src": "assets/projects/nutritrack.webp", "alt": "A bowl of rice with vegetables"},
     "title": "NutriTrack",
     "group": "funsies",
-    "tags": ["Android", "Kotlin", "Jetpack Compose"],
-    "summary": "An Android app for tracking food intake and working with nutrition data.",
+    "tags": ["Android", "Kotlin", "Jetpack Compose", "Room", "Retrofit"],
+    "summary": "Explore a food quality score across 12 categories, record eating habits and look up fruit nutrition in NutriCoach.",
+    "embed_path": "demos/nutritrack/index.html",
+    "preview_label": "Try the web demo",
     "sections": [
-      {"title": "The idea", "text": "NutriTrack was an Android coursework project that brought food-intake records and nutrition data into one mobile experience."},
-      {"title": "The implementation", "text": "I built the interface with Jetpack Compose and used a Room database for patient and food intake records. The app supports CSV import and uses view models and StateFlow for screen state."},
-      {"title": "What I learned", "text": "Separating data access from screen logic made it easier to reason about what should happen when data is loaded, changed or reopened."}
+      {"title": "From a score to a breakdown", "text": "I built NutriTrack as an Android coursework project. The home screen shows a food quality score out of 100. Insights breaks that number down so users can see how categories such as vegetables, wholegrains and water contribute."},
+      {"title": "How it works", "text": "I used Room to store imported scores and questionnaire responses separately. ViewModels expose screen state through StateFlow. In NutriCoach, Retrofit retrieves fruit information from Fruityvice, and users can revisit saved Gemini tips."},
+      {"title": "Try it in your browser", "text": "This web demo recreates selected Android screens with fictional data. Edit the questionnaire, compare scores or explore a few example fruits. The imported score stays fixed. Refreshing resets the demo."}
     ]
   },
   {

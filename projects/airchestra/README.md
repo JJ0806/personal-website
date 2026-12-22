@@ -1,17 +1,16 @@
 # Airchestra — Virtual Recorder
 
-A browser implementation of the Airchestra plan by Jimin Jeon. The portfolio is statically generated and hosted on Vercel, so the runtime is JavaScript + MediaPipe Tasks Vision (WebAssembly) + Web Audio rather than the proposed OpenCV/Python/Pygame desktop application. No API key, server, recording or account is required.
+A browser implementation of the Airchestra plan by Jimin Jeon. The runtime is JavaScript + MediaPipe Tasks Vision (WebAssembly) + Web Audio rather than the proposed OpenCV/Python/Pygame desktop application. This standalone project was extracted from the personal website. No API key, server, recording or account is required.
 
 ## Run
 
-From the portfolio repository root:
+From the Airchestra repository root:
 
 ```sh
-python build.py
-python -m http.server 8000 --directory dist
+python -m http.server 8000
 ```
 
-Visit `http://localhost:8000/project-musical-instrument.html` or `http://localhost:8000/demos/airchestra/index.html`. Production must use HTTPS for webcam access. The browser needs access to jsDelivr and Google's model hosting service when starting the camera. The manual instrument works without the model.
+Visit `http://localhost:8000/`. Production must use HTTPS for webcam access. The browser needs access to jsDelivr and Google's model hosting service when starting the camera. The manual instrument works without the model.
 
 1. Choose the three-note (left-hand) or eight-note (two-hand) mode.
 2. Click Start camera and allow camera access. Keep the relevant palms visible and apart. The preview is mirrored for convenience; the classifier processes the original frame. Swap hand labels if needed.
@@ -32,7 +31,7 @@ Webcam -> MediaPipe hand landmarks + handedness -> geometry feature scores
 - `engine.mjs`: 3D joint angles, palm-normalised distances, configurable thresholds, fingering map, MIDI-to-Hz conversion, note state machine. No browser dependencies.
 - `audio.mjs`: monophonic synthesized fundamental and two quieter harmonics, 22 ms attack and 35 ms release, note-change-only oscillator starts, adjustable volume.
 - `app.mjs`: browser camera lifecycle, manual controls, breath gate, calibration, visual feedback, inference timing.
-- `index.html` / `style.css`: responsive standalone/embedded interface.
+- `index.html` / `style.css`: responsive interface.
 - `tests/airchestra.test.mjs` (repository root tests directory): Node's built-in test runner; no additional npm packages.
 
 ## Decisions and bottlenecks
@@ -53,16 +52,15 @@ Webcam -> MediaPipe hand landmarks + handedness -> geometry feature scores
 
 ```sh
 node --test tests/airchestra.test.mjs
-python build.py
 ```
 
-Unit tests cover geometry invariance, degeneracy, all 8 quick and 256 full patterns, frequencies, hysteresis, calibration, stable transitions, timeout, handedness, and mocked audio start/stop. The build confirms the generated portfolio has a same-origin embed and camera permission only for Airchestra. Syntax checks cover all JS modules. These are deterministic synthetic tests, not a webcam recognition benchmark.
+Unit tests cover geometry invariance, degeneracy, all 8 quick and 256 full patterns, frequencies, hysteresis, calibration, stable transitions, timeout, handedness, and mocked audio start/stop. The prior portfolio build confirmed the original same-origin embed and camera permission. Syntax checks cover all JS modules. These are deterministic synthetic tests, not a webcam recognition benchmark.
 
 The lab's local Chromium launcher was missing its executable, so a real browser runtime/physical webcam and end-to-end audio tests could not be completed there. The pinned CDN wrapper, SIMD WASM (~9.6 MB), and model (~7.8 MB) URLs responded HTTP 200 with cross-origin access enabled. Initial download is roughly 17 MB before compression/caching. Runtime/model loading and actual hand recognition on target hardware remain to be validated. FPS and inference time are live measurements; the displayed Stable time is the observed debounce dwell, **not** total motion-to-audio latency. Actual accuracy, false transitions, real-device latency and 10-minute stability are not measured.
 
 ## Roadmap
 
-Implemented: three-note MVP, two-hand C5–C6 scale mapping, geometry-based classification, calibration, time-based state machine and tracking-loss handling, synth playback, breath gate simulation, responsive UI and web deployment integration.
+Implemented: three-note MVP, two-hand C5–C6 scale mapping, geometry-based classification, calibration, time-based state machine and tracking-loss handling, synth playback, breath gate simulation, responsive UI.
 
 Not implemented: true spatial hole-contact tracking, microphone-based breath classification, custom gesture-model training, chromatic notes, desktop Python application, physical-device evaluation, video recording/demo video or release packaging. These require sensor/user data, calibration experiments or further development. The architecture separates instrument maps from vision and audio for future instruments.
 

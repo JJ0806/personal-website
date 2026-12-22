@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {angle,bendScore,coordinates,calibration,FingerFilter,NoteMachine,mapNote,frequency,NOTES,QUICK_NOTES} from '../static/demos/airchestra/engine.mjs';
-import {identifyHands} from '../static/demos/airchestra/tracker.mjs';
+import {angle,bendScore,coordinates,calibration,FingerFilter,NoteMachine,mapNote,frequency,NOTES,QUICK_NOTES} from '../engine.mjs';
+import {identifyHands} from '../tracker.mjs';
 
 test('angles handle straight, perpendicular, invalid and degenerate joints',()=>{
   assert.equal(angle([-1,0,0],[0,0,0],[1,0,0]),180);
@@ -57,7 +57,7 @@ test('image coordinate fallback corrects aspect ratio and world coordinates pref
 });
 
 test('Web Audio voice sets pitch, does not retrigger same note, releases and closes (mock context)',async()=>{
-  const {RecorderAudio}=await import('../static/demos/airchestra/audio.mjs');
+  const {RecorderAudio}=await import('../audio.mjs');
   let starts=0,stops=0;const freqs=[];
   const param=()=>({value:0,setValueAtTime(v){this.value=v;},linearRampToValueAtTime(v){this.value=v;},cancelAndHoldAtTime(){},setTargetAtTime(v){this.value=v;}});
   class Context{

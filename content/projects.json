@@ -1,86 +1,194 @@
 [
   {
     "slug": "csv-analyst",
-    "image": {"src": "assets/projects/csv-analyst.webp", "alt": "Laptop displaying charts and tables on a desk"},
+    "image": {
+      "src": "assets/projects/csv-analyst.webp",
+      "alt": "Laptop displaying charts and tables on a desk"
+    },
     "title": "AI Data Analyst",
     "group": "funsies",
-    "tags": ["Python", "Streamlit", "Pandas", "Plotly", "Data visualisation"],
+    "tags": [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "Plotly",
+      "Data visualisation"
+    ],
     "summary": "A Streamlit app for asking plain-language questions about data in a CSV file.",
     "embed_url": "https://aianalyst-jj.streamlit.app/?embed=true",
     "demo_url": "https://aianalyst-jj.streamlit.app/",
     "sections": [
-      {"title": "The idea", "text": "Upload a CSV and ask a question about its contents in plain language, such as how a measure changes over time."},
-      {"title": "The implementation", "text": "A Streamlit interface connects the uploaded dataset to a two-stage analysis pipeline. The first stage generates a Pandas analysis, and the second interprets the result. Plotly supports interactive charts."}
+      {
+        "title": "The idea",
+        "text": "Upload a CSV and ask a question about its contents in plain language, such as how a measure changes over time."
+      },
+      {
+        "title": "The implementation",
+        "text": "A Streamlit interface connects the uploaded dataset to a two-stage analysis pipeline. The first stage generates a Pandas analysis, and the second interprets the result. Plotly supports interactive charts."
+      }
     ]
   },
   {
     "slug": "nutritrack",
-    "image": {"src": "assets/projects/nutritrack.webp", "alt": "A bowl of rice with vegetables"},
+    "image": {
+      "src": "assets/projects/nutritrack.webp",
+      "alt": "A bowl of rice with vegetables"
+    },
     "title": "NutriTrack",
     "group": "funsies",
-    "tags": ["Android", "Kotlin", "Jetpack Compose", "Room", "Retrofit"],
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Jetpack Compose",
+      "Room",
+      "Retrofit"
+    ],
     "summary": "Explore a food quality score across 12 categories, record eating habits and look up fruit nutrition in NutriCoach.",
     "embed_path": "demos/nutritrack/index.html",
     "preview_label": "Try the web demo",
     "sections": [
-      {"title": "From a score to a breakdown", "text": "I built NutriTrack as an Android coursework project. The home screen shows a food quality score out of 100. Insights breaks that number down so users can see how categories such as vegetables, wholegrains and water contribute."},
-      {"title": "How it works", "text": "I used Room to store imported scores and questionnaire responses separately. ViewModels expose screen state through StateFlow. In NutriCoach, Retrofit retrieves fruit information from Fruityvice, and users can revisit saved Gemini tips."},
-      {"title": "Try it in your browser", "text": "This web demo recreates selected Android screens with fictional data. Edit the questionnaire, compare scores or explore a few example fruits. The imported score stays fixed. Refreshing resets the demo."}
+      {
+        "title": "From a score to a breakdown",
+        "text": "I built NutriTrack as an Android coursework project. The home screen shows a food quality score out of 100. Insights breaks that number down so users can see how categories such as vegetables, wholegrains and water contribute."
+      },
+      {
+        "title": "How it works",
+        "text": "I used Room to store imported scores and questionnaire responses separately. ViewModels expose screen state through StateFlow. In NutriCoach, Retrofit retrieves fruit information from Fruityvice, and users can revisit saved Gemini tips."
+      },
+      {
+        "title": "Try it in your browser",
+        "text": "This web demo recreates selected Android screens with fictional data. Edit the questionnaire, compare scores or explore a few example fruits. The imported score stays fixed. Refreshing resets the demo."
+      }
+    ]
+  },
+  {
+    "slug": "musical-instrument",
+    "title": "Musical Instrument Project",
+    "group": "funsies",
+    "tags": [
+      "Coming soon"
+    ],
+    "summary": "A musical recorder project currently in development. More details coming soon.",
+    "sections": [
+      {
+        "title": "Coming soon",
+        "text": "This project is currently in development. A project overview and demonstration will be added here in the future."
+      }
     ]
   },
   {
     "slug": "feathered-companions",
-    "image": {"src": "assets/projects/feathered-companions.webp", "alt": "A cockatiel perched on a tree branch"},
+    "image": {
+      "src": "assets/projects/feathered-companions.webp",
+      "alt": "A cockatiel perched on a tree branch"
+    },
     "title": "Feathered Companions",
     "group": "serious",
-    "tags": ["Vega-Lite", "JavaScript", "Data visualisation"],
+    "tags": [
+      "Vega-Lite",
+      "JavaScript",
+      "Data visualisation"
+    ],
     "summary": "An interactive dashboard on bird ownership, expenditure and care in Australia.",
     "url": "https://github.com/JJ0806/FIT3179ass2",
     "embed_path": "demos/feathered-companions/index.html",
     "sections": [
-      {"title": "The question", "text": "What can surveys and geographic data tell us about who keeps pet birds in Australia, where they live and how they care for them?"},
-      {"title": "The design", "text": "The dashboard uses Vega-Lite charts and maps to explore household ownership, spending and bird-keeping arrangements. A Victorian case study examines feeding, housing and use of care services."}
+      {
+        "title": "The question",
+        "text": "What can surveys and geographic data tell us about who keeps pet birds in Australia, where they live and how they care for them?"
+      },
+      {
+        "title": "The design",
+        "text": "The dashboard uses Vega-Lite charts and maps to explore household ownership, spending and bird-keeping arrangements. A Victorian case study examines feeding, housing and use of care services."
+      }
     ]
   },
   {
     "slug": "melbourne-air-quality",
-    "image": {"src": "assets/projects/melbourne-air-quality.webp", "alt": "Melbourne’s skyline at sunrise with hot-air balloons"},
+    "image": {
+      "src": "assets/projects/melbourne-air-quality.webp",
+      "alt": "Melbourne’s skyline at sunrise with hot-air balloons"
+    },
     "title": "Modelling Melbourne’s Air Quality",
     "group": "serious",
-    "tags": ["R", "Statistics", "Bayesian modelling"],
+    "tags": [
+      "R",
+      "Statistics",
+      "Bayesian modelling"
+    ],
     "summary": "An analysis of daily PM2.5 observations using flexible regression and Bayesian time-series methods.",
     "sections": [
-      {"title": "The question", "text": "How can we model changes in daily particulate matter, and how much uncertainty should we attach to the resulting predictions?"},
-      {"title": "The analysis", "text": "I compared Gaussian and Gamma generalised additive models. I used fitted values and residual plots to assess how each model captured the positive, skewed measurements."},
-      {"title": "Uncertainty", "text": "A separate Bayesian analysis estimated an upper quantile of daily PM2.5 and explored a Gamma autoregressive model for the next day’s measurement."}
+      {
+        "title": "The question",
+        "text": "How can we model changes in daily particulate matter, and how much uncertainty should we attach to the resulting predictions?"
+      },
+      {
+        "title": "The analysis",
+        "text": "I compared Gaussian and Gamma generalised additive models. I used fitted values and residual plots to assess how each model captured the positive, skewed measurements."
+      },
+      {
+        "title": "Uncertainty",
+        "text": "A separate Bayesian analysis estimated an upper quantile of daily PM2.5 and explored a Gamma autoregressive model for the next day’s measurement."
+      }
     ]
   },
   {
     "slug": "australian-obesity-dashboard",
-    "image": {"src": "assets/projects/australian-obesity-dashboard.webp", "alt": "Two bell peppers wrapped in a measuring tape"},
+    "image": {
+      "src": "assets/projects/australian-obesity-dashboard.webp",
+      "alt": "Two bell peppers wrapped in a measuring tape"
+    },
     "title": "Australian Obesity Dashboard",
     "group": "serious",
-    "tags": ["Tableau", "Data visualisation"],
+    "tags": [
+      "Tableau",
+      "Data visualisation"
+    ],
     "summary": "A collection of charts that makes Australian obesity patterns easier to compare and interpret.",
     "embed_url": "https://public.tableau.com/views/FIT3179_Ass1_33557799/Dashboard1?:embed=yes&:showVizHome=no",
     "demo_url": "https://public.tableau.com/app/profile/jimin.jeon6811/viz/FIT3179_Ass1_33557799/Dashboard1",
     "sections": [
-      {"title": "The question", "text": "How can a reader compare rates across groups and over time without having to decode a different visual language on every screen?"},
-      {"title": "The design", "text": "I built the dashboard in Tableau and used several complementary chart types, including heatmaps, slope charts and lollipop charts. Annotations direct attention to specific comparisons."},
-      {"title": "The implementation", "text": "I used fixed level-of-detail calculations where the denominator needed to stay consistent across views. The project combined visual design with checking what each chart actually measured."}
+      {
+        "title": "The question",
+        "text": "How can a reader compare rates across groups and over time without having to decode a different visual language on every screen?"
+      },
+      {
+        "title": "The design",
+        "text": "I built the dashboard in Tableau and used several complementary chart types, including heatmaps, slope charts and lollipop charts. Annotations direct attention to specific comparisons."
+      },
+      {
+        "title": "The implementation",
+        "text": "I used fixed level-of-detail calculations where the denominator needed to stay consistent across views. The project combined visual design with checking what each chart actually measured."
+      }
     ]
   },
   {
     "slug": "image-classification",
-    "image": {"src": "assets/projects/image-classification.webp", "alt": "Close-up of a camera lens"},
+    "image": {
+      "src": "assets/projects/image-classification.webp",
+      "alt": "Close-up of a camera lens"
+    },
     "title": "Image Classification Experiments",
     "group": "serious",
-    "tags": ["PyTorch", "Computer vision", "Evaluation"],
+    "tags": [
+      "PyTorch",
+      "Computer vision",
+      "Evaluation"
+    ],
     "summary": "Experiments with convolutional networks, transfer learning and data augmentation.",
     "sections": [
-      {"title": "The experiment", "text": "I trained image classifiers in PyTorch and explored how augmentations, regularisation and transfer learning affected evaluation."},
-      {"title": "Model choices", "text": "The work included a convolutional model with batch normalisation and dropout, and a ResNet50 model adapted to a 20-class prediction task."},
-      {"title": "What I learned", "text": "A data-loader correction changed the final test result substantially. This was a reminder to verify the evaluation inputs and their preprocessing before comparing model scores."}
+      {
+        "title": "The experiment",
+        "text": "I trained image classifiers in PyTorch and explored how augmentations, regularisation and transfer learning affected evaluation."
+      },
+      {
+        "title": "Model choices",
+        "text": "The work included a convolutional model with batch normalisation and dropout, and a ResNet50 model adapted to a 20-class prediction task."
+      },
+      {
+        "title": "What I learned",
+        "text": "A data-loader correction changed the final test result substantially. This was a reminder to verify the evaluation inputs and their preprocessing before comparing model scores."
+      }
     ]
   }
 ]
